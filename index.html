@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beshoy Hanna – Computer Engineering Portfolio (FPGA, Embedded, LiDAR)</title>
+<meta name="description" content="Beshoy Hanna, Computer Engineering student at the University of Debrecen: FPGA and Verilog designs tested on the board, formal verification, embedded C, LiDAR sensing and a SkyWater 130 nm chip flow. 24 projects on GitHub.">
+<meta name="author" content="Beshoy Hanna">
+<link rel="canonical" href="https://hannabeshoy.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Beshoy Hanna – Computer Engineering Portfolio">
+<meta property="og:description" content="Beshoy Hanna, Computer Engineering student at the University of Debrecen: FPGA and Verilog designs tested on the board, formal verification, embedded C, LiDAR sensing and a SkyWater 130 nm chip flow. 24 projects on GitHub.">
+<meta property="og:url" content="https://hannabeshoy.github.io/">
+<meta property="profile:first_name" content="Beshoy">
+<meta property="profile:last_name" content="Hanna">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23155e4f'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23fff' text-anchor='middle'%3EBH%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Beshoy Hanna", "url": "https://hannabeshoy.github.io/", "jobTitle": "Computer Engineering student", "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Debrecen"}, "address": {"@type": "PostalAddress", "addressLocality": "Debrecen", "addressCountry": "HU"}, "sameAs": ["https://github.com/HannaBeshoy", "https://www.linkedin.com/in/beshoy-hanna-8b52213a0"], "knowsAbout": ["FPGA", "Verilog", "Digital design", "Embedded systems", "LiDAR", "Formal verification", "Semiconductors"]}</script>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--fg:#17201d;--muted:#5d6763;--line:#e0ddd5;--accent:#155e4f;--accent-soft:#e3efe9;--on:#1b6b3a;--on-soft:#dff1e4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#111614;--card:#18201d;--fg:#e8ece9;--muted:#9aa6a1;--line:#2a3430;--accent:#6cc4ad;--accent-soft:#1d2d28;--on:#7fd59b;--on-soft:#1b2e22;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+header.hero{padding-block:64px 40px;border-bottom:1px solid var(--line)}
+.eyebrow{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em;text-wrap:balance}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:62ch;margin:0 0 24px}
+.links{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.links a{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;color:var(--fg);font-weight:600;font-size:15px}
+.links a.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.links a.primary{color:#0d1412}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:32px 0 0;padding:0;list-style:none}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.facts b{display:block;font-size:22px} .facts span{color:var(--muted);font-size:14px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 18px;padding-block:20px;border-bottom:1px solid var(--line);font-size:15px}
+.track{padding-block:40px 8px}
+.track-head h2{margin:0 0 4px;font-size:26px;letter-spacing:-.01em} .track-head p{margin:0 0 20px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{margin:0;font-size:18px} .card h3 a{color:var(--fg);text-decoration:none} .card h3 a:hover{color:var(--accent)}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.status{font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.06em;padding:5px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.status.on{background:var(--on-soft);color:var(--on)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:4px 0 0}
+.tags li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted)}
+.repo{margin-top:auto;font-size:13px;word-break:break-all;text-decoration:none}
+.about{padding-block:40px;border-top:1px solid var(--line);margin-top:40px}
+.about h2{margin:0 0 12px;font-size:26px} .about p{max-width:68ch;color:var(--muted)}
+footer{padding-block:28px 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">Computer Engineering · University of Debrecen</p>
+  <h1>Beshoy Hanna</h1>
+  <p class="lead">I design digital hardware and embedded systems: Verilog on FPGAs tested on the board, formal proofs, a chip flow on SkyWater 130 nm, and LiDAR sensing for my thesis car. Looking for FPGA, embedded and hardware internships in 2027.</p>
+  <ul class="links">
+    <li><a class="primary" href="https://github.com/HannaBeshoy">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/beshoy-hanna-8b52213a0">LinkedIn</a></li>
+    <li><a href="#about">About and thesis</a></li>
+  </ul>
+  <ul class="facts">
+    <li><b>24</b><span>projects on GitHub</span></li>
+    <li><b>2</b><span>FPGA designs tested on a Nexys 4 DDR</span></li>
+    <li><b>Thesis</b><span>LiDAR distance-keeping controller</span></li>
+    <li><b>Debrecen</b><span>Hungary · available 2027</span></li>
+  </ul>
+</div></header>
+<main class="wrap">
+  <nav class="toc" aria-label="Project areas"><a href="#fpga">FPGA, digital design and chips</a><a href="#lidar">LiDAR, sensors and embedded systems</a><a href="#systems">Linux, networks and security</a><a href="#data">Data, AI and industry software</a></nav>
+  
+<section class="track" id="fpga">
+  <div class="track-head"><h2>FPGA, digital design and chips</h2><p>Verilog designs taken from simulation to the board, then proved and pushed down to transistor level.</p></div>
+  <div class="grid"><article class="card">
+  <div class="card-top"><span class="status on">Tested on the board</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/tablet-bottling-fpga">Tablet-bottling controller</a></h3>
+  <p>Verilog controller on a Nexys 4 DDR (Artix-7): keypad preset, counters, a Moore FSM and an 8-digit display. Self-checking testbenches.</p>
+  <ul class="tags"><li>Verilog</li><li>Artix-7</li><li>FSM</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/tablet-bottling-fpga">github.com/HannaBeshoy/tablet-bottling-fpga →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status on">Proved</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/tablet-bottling-formal">Formal proof of the controller</a></h3>
+  <p>Bounded model checking and k-induction with yosys-smtbmc and Z3, plus SAT equivalence checking with a hand-written DPLL solver. Found and fixed a real design bug.</p>
+  <ul class="tags"><li>Formal verification</li><li>Z3</li><li>SAT</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/tablet-bottling-formal">github.com/HannaBeshoy/tablet-bottling-formal →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">Simulated</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/tablet-bottling-verification">Coverage and fault injection</a></h3>
+  <p>Random verification with functional coverage and a fault-injection safety analysis (FMEA) of the same controller.</p>
+  <ul class="tags"><li>Verification</li><li>Functional safety</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/tablet-bottling-verification">github.com/HannaBeshoy/tablet-bottling-verification →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status on">Tested on the board</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/fpga-mac-neuron">MAC neuron accelerator</a></h3>
+  <p>Multiply-accumulate neuron in Verilog: ASM-chart controller, constant-time shift-and-add multiplier (timing side channel removed), weight ROM, Clocking Wizard.</p>
+  <ul class="tags"><li>Verilog</li><li>Vivado</li><li>Hardware security</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/fpga-mac-neuron">github.com/HannaBeshoy/fpga-mac-neuron →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">Simulated</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/mac-neuron-sky130">From transistor to chip (SKY130)</a></h3>
+  <p>Standard cells simulated in ngspice and the MAC neuron taken through an open chip flow on the SkyWater 130 nm process.</p>
+  <ul class="tags"><li>ASIC</li><li>OpenLane</li><li>ngspice</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/mac-neuron-sky130">github.com/HannaBeshoy/mac-neuron-sky130 →</a>
+</article></div>
+</section>
+<section class="track" id="lidar">
+  <div class="track-head"><h2>LiDAR, sensors and embedded systems</h2><p>The building blocks of my thesis car: power, filtering, sensing and real-time firmware.</p></div>
+  <div class="grid"><article class="card">
+  <div class="card-top"><span class="status">Simulated</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/lidar-power-board">LiDAR power and interface board</a></h3>
+  <p>12 V to 5 V buck with type III compensation, UART level shifter, PWM motor driver and current sense for a 2D LiDAR and an FPGA. 32 self-checking SPICE checks.</p>
+  <ul class="tags"><li>Analog</li><li>LTspice</li><li>ngspice</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/lidar-power-board">github.com/HannaBeshoy/lidar-power-board →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">Simulated</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/lidar-scan-filtering">LiDAR scan filtering</a></h3>
+  <p>Noise model and 7 filters compared on 200 scans in MATLAB/Octave; a fixed-point median filter ready for an FPGA.</p>
+  <ul class="tags"><li>DSP</li><li>MATLAB</li><li>Fixed point</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/lidar-scan-filtering">github.com/HannaBeshoy/lidar-scan-filtering →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">Simulated</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/ultrasonic-vs-lidar">Ultrasonic vs LiDAR distance</a></h3>
+  <p>Temperature-compensated HC-SR04 meter (Arduino + MATLAB), error budget and where ultrasonic covers LiDAR blind spots.</p>
+  <ul class="tags"><li>Arduino</li><li>Sensors</li><li>Physics</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/ultrasonic-vs-lidar">github.com/HannaBeshoy/ultrasonic-vs-lidar →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">CI tested</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/uart-ring-buffer">Lock-free UART ring buffer</a></h3>
+  <p>Single-producer single-consumer ring buffer in C for AVR, 2,323 unit checks and a self-test in the simavr simulator.</p>
+  <ul class="tags"><li>C</li><li>AVR</li><li>Interrupts</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/uart-ring-buffer">github.com/HannaBeshoy/uart-ring-buffer →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">CI tested</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/esp32-network-node">ESP32 SNMP sensor node</a></h3>
+  <p>Own SNMP agent (v1/v2c) with a private MIB, a host simulator with 76 tests including fuzzing, packet captures.</p>
+  <ul class="tags"><li>ESP32</li><li>C++</li><li>SNMP</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/esp32-network-node">github.com/HannaBeshoy/esp32-network-node →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">CI tested</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/java-serial-monitor">Java serial sensor monitor</a></h3>
+  <p>Java 21 desktop monitor for an Arduino node: checksummed protocol, threads, statistics, alarms, sessions, streams, Swing live view.</p>
+  <ul class="tags"><li>Java</li><li>JUnit</li><li>Serial</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/java-serial-monitor">github.com/HannaBeshoy/java-serial-monitor →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">Simulated</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/bearing-anomaly-detection">Edge-AI bearing fault detection</a></h3>
+  <p>Envelope analysis and an autoencoder trained on healthy bearings only, quantised to int8 with C inference for microcontrollers.</p>
+  <ul class="tags"><li>TinyML</li><li>Python</li><li>Vibration</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/bearing-anomaly-detection">github.com/HannaBeshoy/bearing-anomaly-detection →</a>
+</article></div>
+</section>
+<section class="track" id="systems">
+  <div class="track-head"><h2>Linux, networks and security</h2><p>The Raspberry Pi side of the car and the network around it.</p></div>
+  <div class="grid"><article class="card">
+  <div class="card-top"><span class="status">Simulated</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/pi-serial-logger">Raspberry Pi serial logger in C</a></h3>
+  <p>termios, fork and pipe, signals with a self-pipe, a select-based TCP/UDP server, daily CSV logs and a systemd unit.</p>
+  <ul class="tags"><li>C</li><li>POSIX</li><li>Linux</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/pi-serial-logger">github.com/HannaBeshoy/pi-serial-logger →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">CI tested</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/pi-gateway-hardening">Pi gateway hardening</a></h3>
+  <p>Key-only SSH, a minimal sudoers rule, nftables default-drop firewall, LUKS-encrypted logs and signed log export; CI hardens a real Ubuntu VM.</p>
+  <ul class="tags"><li>Security</li><li>nftables</li><li>Bash</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/pi-gateway-hardening">github.com/HannaBeshoy/pi-gateway-hardening →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">Tested with moto</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/pi-aws-pipeline">Raspberry Pi to AWS pipeline</a></h3>
+  <p>Offline-tolerant S3 uploader, Lambda with exactly-once summaries in DynamoDB, CloudFormation and least-privilege IAM.</p>
+  <ul class="tags"><li>AWS</li><li>Python</li><li>IoT</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/pi-aws-pipeline">github.com/HannaBeshoy/pi-aws-pipeline →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">Packet Tracer</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/ccna-campus-network">Cisco campus network</a></h3>
+  <p>VLANs, Rapid PVST+, LACP, HSRP, DHCP, IPv6 and switch security from one YAML file; Python generates and checks the IOS configs.</p>
+  <ul class="tags"><li>CCNA</li><li>Cisco IOS</li><li>Automation</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/ccna-campus-network">github.com/HannaBeshoy/ccna-campus-network →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">CI tested</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/wpf-sensor-chat">C# sensor chat</a></h3>
+  <p>.NET 8 TCP client-server chat with PBKDF2 logins, checked file transfer and an ESP32 client posting sensor readings.</p>
+  <ul class="tags"><li>C#</li><li>.NET</li><li>TCP</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/wpf-sensor-chat">github.com/HannaBeshoy/wpf-sensor-chat →</a>
+</article></div>
+</section>
+<section class="track" id="data">
+  <div class="track-head"><h2>Data, AI and industry software</h2><p>Tools for the production line: statistics, databases, planning and generative AI.</p></div>
+  <div class="grid"><article class="card">
+  <div class="card-top"><span class="status">Done</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/production-test-spc">Production-test SPC</a></h3>
+  <p>Hypothesis tests, regression, control charts with run rules and EWMA, and process capability with confidence intervals.</p>
+  <ul class="tags"><li>Statistics</li><li>Python</li><li>Quality</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/production-test-spc">github.com/HannaBeshoy/production-test-spc →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">CI tested</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/production-test-db">Production-test database</a></h3>
+  <p>3NF Oracle schema for test stations and measurements, 24 lab-test queries including yield and Cpk, verified on Oracle 23ai and PostgreSQL.</p>
+  <ul class="tags"><li>SQL</li><li>Oracle</li><li>PostgreSQL</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/production-test-db">github.com/HannaBeshoy/production-test-db →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">Done</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/GenAI-engineering-assistant">GenAI engineering assistant</a></h3>
+  <p>Datasheet PDF to a checked register map and C header; factory failure notes to root causes and a shift report. LangChain and Streamlit.</p>
+  <ul class="tags"><li>LLM</li><li>LangChain</li><li>Streamlit</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/GenAI-engineering-assistant">github.com/HannaBeshoy/GenAI-engineering-assistant →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">Done</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/astar-path-planning">A* on a LiDAR occupancy map</a></h3>
+  <p>BFS, DFS, uniform-cost, greedy, A* and weighted A* compared on a LiDAR grid, with obstacle inflation and path smoothing.</p>
+  <ul class="tags"><li>AI search</li><li>Python</li><li>Robotics</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/astar-path-planning">github.com/HannaBeshoy/astar-path-planning →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">CI tested</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/bezier-path-planning">Bézier path planning</a></h3>
+  <p>Smooth robot paths with Hermite and Bézier curves, curvature checks and an Arduino OLED sketch that draws the path.</p>
+  <ul class="tags"><li>Geometry</li><li>MATLAB</li><li>Arduino</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/bezier-path-planning">github.com/HannaBeshoy/bezier-path-planning →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">Design</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/labview-daq-monitor">LabVIEW DAQ monitor</a></h3>
+  <p>Producer-consumer data-acquisition design for an Arduino node, with a Python reference model and test vectors.</p>
+  <ul class="tags"><li>LabVIEW</li><li>DAQ</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/labview-daq-monitor">github.com/HannaBeshoy/labview-daq-monitor →</a>
+</article><article class="card">
+  <div class="card-top"><span class="status">Tested offline</span></div>
+  <h3><a href="https://github.com/HannaBeshoy/abap-production-orders">SAP ABAP production orders</a></h3>
+  <p>Z tables, a rule class with 11 ABAP Unit tests and an ALV grid with traffic lights and drill-down.</p>
+  <ul class="tags"><li>SAP</li><li>ABAP</li></ul>
+  <a class="repo" href="https://github.com/HannaBeshoy/abap-production-orders">github.com/HannaBeshoy/abap-production-orders →</a>
+</article></div>
+</section>
+  <section class="about" id="about">
+    <h2>About and thesis</h2>
+    <p>I study Computer Engineering (BSc) at the University of Debrecen and work as a student at Schaeffler. For every course I take I build a project at the level of the course, verify it in simulation or with tests in CI, and test it on hardware when the lab or the parts are available; each README says honestly which of these it has.</p>
+    <p>My thesis, supervised by Dr. József Sütő, is a <b>LiDAR-based distance-keeping controller for an autonomous model car</b>: a car that keeps a set gap to a leading vehicle, including stop and restart, built on a Raspberry Pi with a LiDAR and GPS. The LiDAR, filtering, power-board and logging projects above are its building blocks.</p>
+    <p>Main interests: FPGA and digital design, semiconductors, embedded systems and automotive. Languages: English, Arabic (native), basic Hungarian.</p>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 Beshoy Hanna · <a href="https://github.com/HannaBeshoy">github.com/HannaBeshoy</a> · <a href="https://www.linkedin.com/in/beshoy-hanna-8b52213a0">LinkedIn</a></div></footer>
+</body>
+</html>
